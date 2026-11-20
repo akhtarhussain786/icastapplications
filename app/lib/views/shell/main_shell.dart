@@ -17,6 +17,8 @@ import '../stores/grn_batchwise_page.dart';
 import '../stores/material_issue_page.dart';
 import '../marketing/cost_estimation_page.dart';
 import '../pattern_shop/pattern_management_page.dart';
+import '../production/melting_heat_entry_page.dart';
+import '../production/planning_dashboard_page.dart';
 import '../documents/base_document_form.dart';
 import '../documents/register_view.dart';
 
@@ -93,6 +95,10 @@ class _MainShellState extends ConsumerState<MainShell> {
       pageWidget = const CostEstimationPage();
     } else if (item.code.startsWith('PATT_')) {
       pageWidget = const PatternManagementPage();
+    } else if (item.code == 'PRD_MELTING' || item.code == 'PRD_POURING' || item.code == 'PRD_CHEM') {
+      pageWidget = const MeltingHeatEntryPage();
+    } else if (item.code.startsWith('PLN_')) {
+      pageWidget = const PlanningDashboardPage();
     } else if (item.isMaster && item.masterKey != null) {
       pageWidget = GenericMasterPage(masterKey: item.masterKey!);
     } else if (item.route != null && item.route!.contains('/registers/')) {
