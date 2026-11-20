@@ -25,6 +25,7 @@ import '../sales/sales_invoice_page.dart';
 import '../maintenance/maintenance_management_page.dart';
 import '../reports/reports_dashboard_page.dart';
 import '../options/options_management_page.dart';
+import '../dashboard/executive_dashboard_page.dart';
 import '../documents/base_document_form.dart';
 import '../documents/register_view.dart';
 
@@ -58,7 +59,7 @@ class _MainShellState extends ConsumerState<MainShell> {
                 title: 'Executive Dashboard',
                 icon: Icons.analytics,
                 isClosable: false,
-                widget: _buildDashboardHome(),
+                widget: const ExecutiveDashboardPage(),
               ),
             );
       }
@@ -117,6 +118,8 @@ class _MainShellState extends ConsumerState<MainShell> {
       pageWidget = const ReportsDashboardPage();
     } else if (item.code.startsWith('OPT_')) {
       pageWidget = const OptionsManagementPage();
+    } else if (item.code.startsWith('DASH_')) {
+      pageWidget = const ExecutiveDashboardPage();
     } else if (item.isMaster && item.masterKey != null) {
       pageWidget = GenericMasterPage(masterKey: item.masterKey!);
     } else if (item.route != null && item.route!.contains('/registers/')) {

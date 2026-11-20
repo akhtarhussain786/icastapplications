@@ -21,6 +21,7 @@ import { SalesModule } from './modules/sales/sales.module';
 import { MaintenanceModule } from './modules/maintenance/maintenance.module';
 import { ReportsModule } from './modules/reports/reports.module';
 import { OptionsModule } from './modules/options/options.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { OptionsModule } from './modules/options/options.module';
     MaintenanceModule,
     ReportsModule,
     OptionsModule,
+    DashboardModule,
   ],
 })
 export class AppModule {}
