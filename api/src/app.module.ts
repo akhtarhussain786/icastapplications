@@ -18,6 +18,9 @@ import { ProductionModule } from './modules/production/production.module';
 import { JobworkModule } from './modules/jobwork/jobwork.module';
 import { QcModule } from './modules/qc/qc.module';
 import { SalesModule } from './modules/sales/sales.module';
+import { MaintenanceModule } from './modules/maintenance/maintenance.module';
+import { ReportsModule } from './modules/reports/reports.module';
+import { OptionsModule } from './modules/options/options.module';
 
 @Module({
   imports: [
@@ -43,6 +46,9 @@ import { SalesModule } from './modules/sales/sales.module';
     JobworkModule,
     QcModule,
     SalesModule,
+    MaintenanceModule,
+    ReportsModule,
+    OptionsModule,
   ],
 })
 export class AppModule {}

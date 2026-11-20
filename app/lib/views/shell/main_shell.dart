@@ -22,6 +22,9 @@ import '../production/planning_dashboard_page.dart';
 import '../jobwork/jobwork_management_page.dart';
 import '../qc/qc_management_page.dart';
 import '../sales/sales_invoice_page.dart';
+import '../maintenance/maintenance_management_page.dart';
+import '../reports/reports_dashboard_page.dart';
+import '../options/options_management_page.dart';
 import '../documents/base_document_form.dart';
 import '../documents/register_view.dart';
 
@@ -108,6 +111,12 @@ class _MainShellState extends ConsumerState<MainShell> {
       pageWidget = const QcManagementPage();
     } else if (item.code.startsWith('SAL_')) {
       pageWidget = const SalesInvoicePage();
+    } else if (item.code.startsWith('MNT_')) {
+      pageWidget = const MaintenanceManagementPage();
+    } else if (item.code.startsWith('RPT_')) {
+      pageWidget = const ReportsDashboardPage();
+    } else if (item.code.startsWith('OPT_')) {
+      pageWidget = const OptionsManagementPage();
     } else if (item.isMaster && item.masterKey != null) {
       pageWidget = GenericMasterPage(masterKey: item.masterKey!);
     } else if (item.route != null && item.route!.contains('/registers/')) {
