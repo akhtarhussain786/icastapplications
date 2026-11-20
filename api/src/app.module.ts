@@ -10,6 +10,7 @@ import { NumberingModule } from './modules/numbering/numbering.module';
 import { TaxEngineModule } from './modules/tax-engine/tax-engine.module';
 import { StockLedgerModule } from './modules/stock-ledger/stock-ledger.module';
 import { DocumentEngineModule } from './modules/document-engine/document-engine.module';
+import { PurchaseModule } from './modules/purchase/purchase.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { DocumentEngineModule } from './modules/document-engine/document-engine.
     TaxEngineModule,
     StockLedgerModule,
     DocumentEngineModule,
+    PurchaseModule,
   ],
 })
 export class AppModule {}

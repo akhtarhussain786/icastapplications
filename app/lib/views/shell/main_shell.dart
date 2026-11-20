@@ -12,6 +12,7 @@ import '../auth/context_selection_dialog.dart';
 import 'page_search_dialog.dart';
 import '../masters/generic_master_page.dart';
 import '../masters/employee_master_page.dart';
+import '../purchase/purchase_order_page.dart';
 import '../documents/base_document_form.dart';
 import '../documents/register_view.dart';
 
@@ -78,6 +79,8 @@ class _MainShellState extends ConsumerState<MainShell> {
     Widget pageWidget;
     if (item.code == 'MST_EMPLOYEE') {
       pageWidget = const EmployeeMasterPage();
+    } else if (item.code == 'PUR_PO') {
+      pageWidget = const PurchaseOrderPage();
     } else if (item.isMaster && item.masterKey != null) {
       pageWidget = GenericMasterPage(masterKey: item.masterKey!);
     } else if (item.route != null && item.route!.contains('/registers/')) {
