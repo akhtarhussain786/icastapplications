@@ -11,6 +11,7 @@ import '../../providers/tab_workspace_provider.dart';
 import '../auth/context_selection_dialog.dart';
 import 'page_search_dialog.dart';
 import '../masters/generic_master_page.dart';
+import '../masters/employee_master_page.dart';
 import '../documents/base_document_form.dart';
 import '../documents/register_view.dart';
 
@@ -75,7 +76,9 @@ class _MainShellState extends ConsumerState<MainShell> {
     if (item.route == null && item.children.isNotEmpty) return;
 
     Widget pageWidget;
-    if (item.isMaster && item.masterKey != null) {
+    if (item.code == 'MST_EMPLOYEE') {
+      pageWidget = const EmployeeMasterPage();
+    } else if (item.isMaster && item.masterKey != null) {
       pageWidget = GenericMasterPage(masterKey: item.masterKey!);
     } else if (item.route != null && item.route!.contains('/registers/')) {
       final docType = item.docType ?? item.code.replaceAll('REG_', '');
