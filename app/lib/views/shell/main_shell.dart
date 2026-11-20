@@ -15,6 +15,8 @@ import '../masters/employee_master_page.dart';
 import '../purchase/purchase_order_page.dart';
 import '../stores/grn_batchwise_page.dart';
 import '../stores/material_issue_page.dart';
+import '../marketing/cost_estimation_page.dart';
+import '../pattern_shop/pattern_management_page.dart';
 import '../documents/base_document_form.dart';
 import '../documents/register_view.dart';
 
@@ -87,6 +89,10 @@ class _MainShellState extends ConsumerState<MainShell> {
       pageWidget = const GrnBatchwisePage();
     } else if (item.code == 'STR_ISSUE') {
       pageWidget = const MaterialIssuePage();
+    } else if (item.code == 'MKT_COSTING') {
+      pageWidget = const CostEstimationPage();
+    } else if (item.code.startsWith('PATT_')) {
+      pageWidget = const PatternManagementPage();
     } else if (item.isMaster && item.masterKey != null) {
       pageWidget = GenericMasterPage(masterKey: item.masterKey!);
     } else if (item.route != null && item.route!.contains('/registers/')) {

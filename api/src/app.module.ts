@@ -12,6 +12,8 @@ import { StockLedgerModule } from './modules/stock-ledger/stock-ledger.module';
 import { DocumentEngineModule } from './modules/document-engine/document-engine.module';
 import { PurchaseModule } from './modules/purchase/purchase.module';
 import { StoresModule } from './modules/stores/stores.module';
+import { MarketingModule } from './modules/marketing/marketing.module';
+import { PatternShopModule } from './modules/pattern-shop/pattern-shop.module';
 
 @Module({
   imports: [
@@ -31,6 +33,8 @@ import { StoresModule } from './modules/stores/stores.module';
     DocumentEngineModule,
     PurchaseModule,
     StoresModule,
+    MarketingModule,
+    PatternShopModule,
   ],
 })
 export class AppModule {}
