@@ -13,6 +13,8 @@ import 'page_search_dialog.dart';
 import '../masters/generic_master_page.dart';
 import '../masters/employee_master_page.dart';
 import '../purchase/purchase_order_page.dart';
+import '../stores/grn_batchwise_page.dart';
+import '../stores/material_issue_page.dart';
 import '../documents/base_document_form.dart';
 import '../documents/register_view.dart';
 
@@ -81,6 +83,10 @@ class _MainShellState extends ConsumerState<MainShell> {
       pageWidget = const EmployeeMasterPage();
     } else if (item.code == 'PUR_PO') {
       pageWidget = const PurchaseOrderPage();
+    } else if (item.code == 'STR_GRN') {
+      pageWidget = const GrnBatchwisePage();
+    } else if (item.code == 'STR_ISSUE') {
+      pageWidget = const MaterialIssuePage();
     } else if (item.isMaster && item.masterKey != null) {
       pageWidget = GenericMasterPage(masterKey: item.masterKey!);
     } else if (item.route != null && item.route!.contains('/registers/')) {

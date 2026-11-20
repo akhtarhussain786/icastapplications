@@ -11,6 +11,7 @@ import { TaxEngineModule } from './modules/tax-engine/tax-engine.module';
 import { StockLedgerModule } from './modules/stock-ledger/stock-ledger.module';
 import { DocumentEngineModule } from './modules/document-engine/document-engine.module';
 import { PurchaseModule } from './modules/purchase/purchase.module';
+import { StoresModule } from './modules/stores/stores.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { PurchaseModule } from './modules/purchase/purchase.module';
     StockLedgerModule,
     DocumentEngineModule,
     PurchaseModule,
+    StoresModule,
   ],
 })
 export class AppModule {}
