@@ -1,0 +1,32 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { DatabaseModule } from './database/database.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { OrgModule } from './modules/org/org.module';
+import { MenuModule } from './modules/menu/menu.module';
+import { PermissionsModule } from './modules/permissions/permissions.module';
+import { GenericMasterModule } from './modules/generic-master/generic-master.module';
+import { NumberingModule } from './modules/numbering/numbering.module';
+import { TaxEngineModule } from './modules/tax-engine/tax-engine.module';
+import { StockLedgerModule } from './modules/stock-ledger/stock-ledger.module';
+import { DocumentEngineModule } from './modules/document-engine/document-engine.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+    DatabaseModule,
+    AuthModule,
+    OrgModule,
+    MenuModule,
+    PermissionsModule,
+    GenericMasterModule,
+    NumberingModule,
+    TaxEngineModule,
+    StockLedgerModule,
+    DocumentEngineModule,
+  ],
+})
+export class AppModule {}
