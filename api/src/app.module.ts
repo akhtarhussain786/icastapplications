@@ -14,6 +14,8 @@ import { PurchaseModule } from './modules/purchase/purchase.module';
 import { StoresModule } from './modules/stores/stores.module';
 import { MarketingModule } from './modules/marketing/marketing.module';
 import { PatternShopModule } from './modules/pattern-shop/pattern-shop.module';
+import { ProductionModule } from './modules/production/production.module';
+import { JobworkModule } from './modules/jobwork/jobwork.module';
 
 @Module({
   imports: [
@@ -35,6 +37,8 @@ import { PatternShopModule } from './modules/pattern-shop/pattern-shop.module';
     StoresModule,
     MarketingModule,
     PatternShopModule,
+    ProductionModule,
+    JobworkModule,
   ],
 })
 export class AppModule {}

@@ -19,6 +19,7 @@ import '../marketing/cost_estimation_page.dart';
 import '../pattern_shop/pattern_management_page.dart';
 import '../production/melting_heat_entry_page.dart';
 import '../production/planning_dashboard_page.dart';
+import '../jobwork/jobwork_management_page.dart';
 import '../documents/base_document_form.dart';
 import '../documents/register_view.dart';
 
@@ -99,6 +100,8 @@ class _MainShellState extends ConsumerState<MainShell> {
       pageWidget = const MeltingHeatEntryPage();
     } else if (item.code.startsWith('PLN_')) {
       pageWidget = const PlanningDashboardPage();
+    } else if (item.code.startsWith('JW_') || item.code.startsWith('MC_')) {
+      pageWidget = const JobworkManagementPage();
     } else if (item.isMaster && item.masterKey != null) {
       pageWidget = GenericMasterPage(masterKey: item.masterKey!);
     } else if (item.route != null && item.route!.contains('/registers/')) {
