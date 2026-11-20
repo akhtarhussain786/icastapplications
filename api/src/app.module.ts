@@ -16,6 +16,7 @@ import { MarketingModule } from './modules/marketing/marketing.module';
 import { PatternShopModule } from './modules/pattern-shop/pattern-shop.module';
 import { ProductionModule } from './modules/production/production.module';
 import { JobworkModule } from './modules/jobwork/jobwork.module';
+import { QcModule } from './modules/qc/qc.module';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { JobworkModule } from './modules/jobwork/jobwork.module';
     PatternShopModule,
     ProductionModule,
     JobworkModule,
+    QcModule,
   ],
 })
 export class AppModule {}
