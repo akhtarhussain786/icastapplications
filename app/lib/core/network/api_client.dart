@@ -1,5 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../storage/storage_service.dart';
+
+final apiClientProvider = Provider<ApiClient>((ref) => ApiClient());
 
 class ApiClient {
   static final ApiClient _instance = ApiClient._internal();
@@ -7,6 +10,14 @@ class ApiClient {
 
   late final Dio dio;
   static const String baseUrl = 'http://localhost:3000/api';
+
+  Future<Response<T>> get<T>(String path, {Map<String, dynamic>? queryParameters}) {
+    return dio.get<T>(path, queryParameters: queryParameters);
+  }
+
+  Future<Response<T>> post<T>(String path, {dynamic data, Map<String, dynamic>? queryParameters}) {
+    return dio.post<T>(path, data: data, queryParameters: queryParameters);
+  }
 
   ApiClient._internal() {
     dio = Dio(

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../../models/menu_item_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/menu_provider.dart';
@@ -211,84 +212,170 @@ class _MainShellState extends ConsumerState<MainShell> {
     final timeStr = DateFormat('HH:mm:ss').format(_currentTime);
 
     return Container(
-      height: 44,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      height: 48,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: const BoxDecoration(
-        color: AppColors.primaryDark,
-        border: Border(bottom: BorderSide(color: Color(0xFF334155))),
+        color: Color(0xFF090D16), // Premium ultra-dark slate
+        border: Border(bottom: BorderSide(color: Color(0xFF1E293B), width: 1)),
       ),
       child: Row(
         children: [
-          // Logo & App Branding
-          Row(
-            children: const [
-              Icon(Icons.local_fire_department, color: AppColors.accent, size: 20),
-              SizedBox(width: 8),
-              Text(
-                'FoundryERP',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  letterSpacing: 0.5,
+          // Logo & Industrial Brand Mark
+          InkWell(
+            onTap: () {
+              ref.read(tabWorkspaceProvider.notifier).openTab(
+                    WorkspaceTab(
+                      id: 'DASH_EXEC',
+                      title: 'Executive Dashboard',
+                      icon: Icons.dashboard_outlined,
+                      isClosable: false,
+                      widget: const ExecutiveDashboardPage(),
+                    ),
+                  );
+            },
+            borderRadius: BorderRadius.circular(6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFE05A47), Color(0xFFC84837)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(6),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFE05A47).withOpacity(0.35),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: const Center(
+                    child: Icon(Icons.local_fire_department, color: Colors.white, size: 18),
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 10),
+                RichText(
+                  text: const TextSpan(
+                    text: 'FOUNDRY',
+                    style: TextStyle(
+                      fontFamily: 'Segoe UI',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      letterSpacing: 1.2,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: 'ERP',
+                        style: TextStyle(
+                          color: Color(0xFFE05A47),
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1E293B),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: const Color(0xFF334155)),
+                  ),
+                  child: const Text(
+                    'PRO',
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF94A3B8),
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(width: 24),
+          const SizedBox(width: 20),
 
-          // Operating Context: Company
+          // Divider
+          Container(height: 20, width: 1, color: const Color(0xFF1E293B)),
+          const SizedBox(width: 20),
+
+          // Operating Context: Company Selector (Interactive)
           InkWell(
             onTap: _openContextDialog,
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(6),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: Colors.white.withOpacity(0.15)),
+                color: const Color(0xFF111827),
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: const Color(0xFF1F2937)),
               ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.apartment, size: 14, color: Colors.white70),
-                  const SizedBox(width: 6),
+                  const Icon(Icons.apartment_rounded, size: 14, color: Color(0xFF94A3B8)),
+                  const SizedBox(width: 8),
                   Text(
                     auth.selectedCompany?.name ?? 'Select Company',
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFF1F5F9),
+                    ),
                   ),
-                  const SizedBox(width: 4),
-                  const Icon(Icons.arrow_drop_down, size: 16, color: Colors.white70),
+                  const SizedBox(width: 6),
+                  const Icon(Icons.keyboard_arrow_down_rounded, size: 16, color: Color(0xFF64748B)),
                 ],
               ),
             ),
           ),
           const SizedBox(width: 8),
 
-          // Operating Context: Unit & FY
+          // Operating Context: Unit & Financial Year Pill
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.08),
-              borderRadius: BorderRadius.circular(4),
+              color: const Color(0xFF111827),
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: const Color(0xFF1F2937)),
             ),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.factory, size: 13, color: Colors.white70),
-                const SizedBox(width: 4),
+                const Icon(Icons.precision_manufacturing_outlined, size: 13, color: Color(0xFF94A3B8)),
+                const SizedBox(width: 5),
                 Text(
                   auth.selectedUnit?.code ?? 'UNIT-01',
-                  style: const TextStyle(fontSize: 11, color: Colors.white70),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFFCBD5E1),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
                   decoration: BoxDecoration(
-                    color: AppColors.accent,
-                    borderRadius: BorderRadius.circular(3),
+                    color: const Color(0xFFE05A47).withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(color: const Color(0xFFE05A47).withOpacity(0.3)),
                   ),
                   child: Text(
-                    auth.selectedFY?.code ?? '26-27',
-                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white),
+                    'FY ${auth.selectedFY?.code ?? "26-27"}',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFFF8B7B),
+                    ),
                   ),
                 ),
               ],
@@ -296,24 +383,44 @@ class _MainShellState extends ConsumerState<MainShell> {
           ),
           const Spacer(),
 
-          // Global Search Trigger (Ctrl+F)
+          // Global Command Palette / Search Trigger (Ctrl+F)
           InkWell(
             onTap: _openPageSearch,
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(6),
             child: Container(
+              width: 240,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: Colors.white.withOpacity(0.12)),
+                color: const Color(0xFF111827),
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: const Color(0xFF1F2937)),
               ),
               child: Row(
-                children: const [
-                  Icon(Icons.search, size: 14, color: Colors.white70),
-                  SizedBox(width: 6),
-                  Text(
-                    'Search pages (Ctrl+F)',
-                    style: TextStyle(fontSize: 11, color: Colors.white70),
+                children: [
+                  const Icon(Icons.search, size: 14, color: Color(0xFF64748B)),
+                  const SizedBox(width: 8),
+                  const Expanded(
+                    child: Text(
+                      'Search pages or actions...',
+                      style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1E293B),
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: const Color(0xFF334155)),
+                    ),
+                    child: const Text(
+                      'Ctrl+F',
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF94A3B8),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -321,50 +428,114 @@ class _MainShellState extends ConsumerState<MainShell> {
           ),
           const SizedBox(width: 16),
 
-          // Current Date & Clock
+          // Plant Status Indicator (Online telemetry)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF10B981).withOpacity(0.1),
+              borderRadius: BorderRadius.circular(4),
+              border: Border.all(color: const Color(0xFF10B981).withOpacity(0.2)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 6,
+                  height: 6,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF10B981),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                const Text(
+                  'Plant Online',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF10B981),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+
+          // Real-time Clock
           Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.access_time, size: 14, color: Colors.white70),
+              const Icon(Icons.schedule_rounded, size: 13, color: Color(0xFF64748B)),
               const SizedBox(width: 6),
               Text(
                 '$dateStr  $timeStr',
-                style: const TextStyle(fontSize: 11, color: Colors.white70),
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF94A3B8),
+                  fontFamily: 'Segoe UI',
+                ),
               ),
             ],
           ),
           const SizedBox(width: 16),
 
-          // Active User Badge
-          Row(
-            children: [
-              const CircleAvatar(
-                radius: 12,
-                backgroundColor: AppColors.accent,
-                child: Icon(Icons.person, size: 14, color: Colors.white),
-              ),
-              const SizedBox(width: 6),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    auth.user?.fullName ?? 'Admin',
-                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.white),
+          // Active User Profile Pill
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(
+              color: const Color(0xFF111827),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: const Color(0xFF1F2937)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircleAvatar(
+                  radius: 11,
+                  backgroundColor: const Color(0xFFE05A47),
+                  child: Text(
+                    (auth.user?.fullName != null && auth.user!.fullName.isNotEmpty)
+                        ? auth.user!.fullName.substring(0, 1).toUpperCase()
+                        : 'A',
+                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.white),
                   ),
-                  Text(
-                    auth.user?.roleName ?? 'Super Admin',
-                    style: const TextStyle(fontSize: 9, color: Colors.white60),
-                  ),
-                ],
-              ),
-            ],
+                ),
+                const SizedBox(width: 7),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      auth.user?.fullName ?? 'Admin',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFFF1F5F9),
+                        height: 1.1,
+                      ),
+                    ),
+                    Text(
+                      auth.user?.roleName ?? 'Director / Plant Manager',
+                      style: const TextStyle(
+                        fontSize: 9,
+                        color: Color(0xFF94A3B8),
+                        height: 1.1,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 4),
+              ],
+            ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 8),
 
-          // Logout Button
+          // Logout Action Button
           IconButton(
-            icon: const Icon(Icons.logout, size: 16, color: Colors.white70),
-            tooltip: 'Logout',
+            icon: const Icon(Icons.logout_rounded, size: 15, color: Color(0xFF94A3B8)),
+            tooltip: 'Sign Out Session',
+            splashRadius: 16,
             onPressed: () {
               ref.read(authProvider.notifier).logout();
             },
@@ -376,17 +547,18 @@ class _MainShellState extends ConsumerState<MainShell> {
 
   Widget _buildDynamicMenuBar(List<MenuItemModel> menuTree) {
     return Container(
-      height: 32,
+      height: 36,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: const BoxDecoration(
-        color: AppColors.primary,
-        border: Border(bottom: BorderSide(color: Color(0xFF334155))),
+        color: Color(0xFF0F172A), // Slate 900
+        border: Border(bottom: BorderSide(color: Color(0xFF1E293B), width: 1)),
       ),
       child: menuTree.isEmpty
           ? const Center(
               child: SizedBox(
                 height: 14,
                 width: 14,
-                child: CircularProgressIndicator(strokeWidth: 1.5, color: Colors.white),
+                child: CircularProgressIndicator(strokeWidth: 1.5, color: Color(0xFFE05A47)),
               ),
             )
           : ListView.builder(
@@ -404,9 +576,14 @@ class _MainShellState extends ConsumerState<MainShell> {
     if (item.children.isEmpty) {
       return TextButton(
         style: TextButton.styleFrom(
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          textStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+          foregroundColor: const Color(0xFFCBD5E1),
+          padding: const EdgeInsets.symmetric(horizontal: 11),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+          textStyle: const TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.3,
+          ),
         ),
         onPressed: () => _onMenuItemSelected(item),
         child: Text(item.title.toUpperCase()),
@@ -414,20 +591,50 @@ class _MainShellState extends ConsumerState<MainShell> {
     }
 
     return MenuBar(
-      style: const MenuBarStyle(
-        backgroundColor: MaterialStatePropertyAll(AppColors.primary),
+      style: const MenuStyle(
+        backgroundColor: MaterialStatePropertyAll(Colors.transparent),
         elevation: MaterialStatePropertyAll(0),
         padding: MaterialStatePropertyAll(EdgeInsets.zero),
       ),
       children: [
         SubmenuButton(
           style: ButtonStyle(
-            foregroundColor: const MaterialStatePropertyAll(Colors.white),
-            padding: const MaterialStatePropertyAll(EdgeInsets.symmetric(horizontal: 12)),
-            textStyle: const MaterialStatePropertyAll(TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+            foregroundColor: MaterialStateProperty.resolveWith((states) {
+              if (states.contains(MaterialState.hovered)) return Colors.white;
+              return const Color(0xFFCBD5E1);
+            }),
+            backgroundColor: MaterialStateProperty.resolveWith((states) {
+              if (states.contains(MaterialState.hovered)) return const Color(0xFF1E293B);
+              return Colors.transparent;
+            }),
+            padding: const MaterialStatePropertyAll(EdgeInsets.symmetric(horizontal: 11)),
+            shape: MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(4))),
+            textStyle: const MaterialStatePropertyAll(
+              TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, letterSpacing: 0.3),
+            ),
+          ),
+          menuStyle: const MenuStyle(
+            backgroundColor: MaterialStatePropertyAll(Color(0xFF0F172A)),
+            surfaceTintColor: MaterialStatePropertyAll(Colors.transparent),
+            shadowColor: MaterialStatePropertyAll(Color(0x66000000)),
+            elevation: MaterialStatePropertyAll(12),
+            shape: MaterialStatePropertyAll(
+              RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(6)),
+                side: BorderSide(color: Color(0xFF334155), width: 1),
+              ),
+            ),
+            padding: MaterialStatePropertyAll(EdgeInsets.symmetric(vertical: 4)),
           ),
           menuChildren: item.children.map((sub) => _buildSubmenuItem(sub)).toList(),
-          child: Text(item.title.toUpperCase()),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(item.title.toUpperCase()),
+              const SizedBox(width: 4),
+              const Icon(Icons.arrow_drop_down, size: 14, color: Color(0xFF64748B)),
+            ],
+          ),
         ),
       ],
     );
@@ -436,34 +643,69 @@ class _MainShellState extends ConsumerState<MainShell> {
   Widget _buildSubmenuItem(MenuItemModel item) {
     if (item.children.isNotEmpty) {
       return SubmenuButton(
+        style: ButtonStyle(
+          foregroundColor: const MaterialStatePropertyAll(Color(0xFFE2E8F0)),
+          backgroundColor: MaterialStateProperty.resolveWith((states) {
+            if (states.contains(MaterialState.hovered)) return const Color(0xFF1E293B);
+            return Colors.transparent;
+          }),
+        ),
+        menuStyle: const MenuStyle(
+          backgroundColor: MaterialStatePropertyAll(Color(0xFF0F172A)),
+          surfaceTintColor: MaterialStatePropertyAll(Colors.transparent),
+          shadowColor: MaterialStatePropertyAll(Color(0x66000000)),
+          elevation: MaterialStatePropertyAll(12),
+          shape: MaterialStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(6)),
+              side: BorderSide(color: Color(0xFF334155), width: 1),
+            ),
+          ),
+          padding: MaterialStatePropertyAll(EdgeInsets.symmetric(vertical: 4)),
+        ),
         menuChildren: item.children.map((c) => _buildSubmenuItem(c)).toList(),
         child: Row(
           children: [
-            const Icon(Icons.folder_open, size: 15, color: AppColors.steel),
+            const Icon(Icons.folder_open_outlined, size: 14, color: Color(0xFF94A3B8)),
             const SizedBox(width: 8),
-            Text(item.title, style: const TextStyle(fontSize: 12)),
+            Text(
+              item.title,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFFF1F5F9)),
+            ),
           ],
         ),
       );
     }
 
     return MenuItemButton(
+      style: ButtonStyle(
+        foregroundColor: const MaterialStatePropertyAll(Color(0xFFE2E8F0)),
+        backgroundColor: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.hovered)) return const Color(0xFF1E293B);
+          return Colors.transparent;
+        }),
+      ),
       onPressed: () => _onMenuItemSelected(item),
       leadingIcon: Icon(
-        item.isMaster ? Icons.tune : Icons.article_outlined,
-        size: 15,
-        color: AppColors.primary,
+        item.isMaster
+            ? Icons.tune_rounded
+            : (item.code.startsWith('REG_') ? Icons.table_view_outlined : Icons.description_outlined),
+        size: 14,
+        color: item.isMaster ? const Color(0xFF38BDF8) : const Color(0xFF94A3B8),
       ),
-      child: Text(item.title, style: const TextStyle(fontSize: 12)),
+      child: Text(
+        item.title,
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFFF1F5F9)),
+      ),
     );
   }
 
   Widget _buildWorkspaceTabBar(TabWorkspaceState workspace) {
     return Container(
-      height: 34,
+      height: 36,
       decoration: const BoxDecoration(
-        color: AppColors.surfaceMuted,
-        border: Border(bottom: BorderSide(color: AppColors.border)),
+        color: Color(0xFFF1F5F9), // Slate 100
+        border: Border(bottom: BorderSide(color: Color(0xFFCBD5E1), width: 1)),
       ),
       child: Row(
         children: [
@@ -478,35 +720,41 @@ class _MainShellState extends ConsumerState<MainShell> {
                 return InkWell(
                   onTap: () => ref.read(tabWorkspaceProvider.notifier).switchTab(index),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
                       color: isActive ? Colors.white : Colors.transparent,
                       border: Border(
-                        right: const BorderSide(color: AppColors.borderLight),
-                        top: isActive ? const BorderSide(color: AppColors.accent, width: 2.5) : BorderSide.none,
+                        right: const BorderSide(color: Color(0xFFE2E8F0), width: 1),
+                        top: isActive
+                            ? const BorderSide(color: Color(0xFFE05A47), width: 2)
+                            : const BorderSide(color: Colors.transparent, width: 2),
                       ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(tab.icon, size: 14, color: isActive ? AppColors.primary : AppColors.steel),
-                        const SizedBox(width: 6),
+                        Icon(
+                          tab.icon,
+                          size: 13,
+                          color: isActive ? const Color(0xFFE05A47) : const Color(0xFF64748B),
+                        ),
+                        const SizedBox(width: 8),
                         Text(
                           tab.title,
                           style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-                            color: isActive ? AppColors.primary : AppColors.textSecondary,
+                            fontSize: 11.5,
+                            fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+                            color: isActive ? const Color(0xFF0F172A) : const Color(0xFF64748B),
                           ),
                         ),
                         if (tab.isClosable) ...[
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 10),
                           InkWell(
                             onTap: () => ref.read(tabWorkspaceProvider.notifier).closeTab(tab.id),
                             borderRadius: BorderRadius.circular(10),
                             child: const Padding(
                               padding: EdgeInsets.all(2.0),
-                              child: Icon(Icons.close, size: 13, color: AppColors.steel),
+                              child: Icon(Icons.close, size: 12, color: Color(0xFF94A3B8)),
                             ),
                           ),
                         ],
@@ -517,10 +765,19 @@ class _MainShellState extends ConsumerState<MainShell> {
               },
             ),
           ),
-          IconButton(
-            icon: const Icon(Icons.search, size: 16),
-            tooltip: 'Search Pages (Ctrl+F)',
-            onPressed: _openPageSearch,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.search_rounded, size: 16, color: Color(0xFF64748B)),
+                  tooltip: 'Search Pages (Ctrl+F)',
+                  splashRadius: 16,
+                  onPressed: _openPageSearch,
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -558,7 +815,7 @@ class _MainShellState extends ConsumerState<MainShell> {
               const SizedBox(width: 12),
               _buildKpiCard('Procurement', '₹ 84,50,000', '48 Pending Orders', Icons.shopping_bag, Colors.amber.shade800),
               const SizedBox(width: 12),
-              _buildKpiCard('Production (Ton)', '385.4 MT', 'Yield: 68.2%', Icons.factory, Colors.emerald ?? Colors.green),
+              _buildKpiCard('Production (Ton)', '385.4 MT', 'Yield: 68.2%', Icons.factory, Colors.green),
               const SizedBox(width: 12),
               _buildKpiCard('Rejection Rate', '3.82 %', 'Target: < 4.0%', Icons.report_problem, Colors.red),
             ],

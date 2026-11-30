@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/network/api_client.dart';
-import '../../models/auth_state.dart';
 
 class ChargeMixItem {
   String itemCode;

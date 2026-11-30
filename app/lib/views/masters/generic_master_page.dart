@@ -438,7 +438,7 @@ class _MasterFormDialogState extends ConsumerState<_MasterFormDialog> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         child: Container(
           width: 580,
-          constraints: const BoxInsets(maxHeight: 650),
+          constraints: const BoxConstraints(maxHeight: 650),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

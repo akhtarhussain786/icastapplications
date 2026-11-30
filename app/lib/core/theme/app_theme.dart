@@ -68,7 +68,7 @@ class AppTheme {
         thickness: 1,
         space: 1,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: Colors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -136,19 +136,22 @@ class ErpGroupBox extends StatelessWidget {
 class ErpLabelLeftField extends StatelessWidget {
   final String label;
   final bool isRequired;
-  final Widget field;
+  final Widget? field;
+  final Widget? child;
   final double labelWidth;
 
   const ErpLabelLeftField({
     super.key,
     required this.label,
-    required this.field,
+    this.field,
+    this.child,
     this.isRequired = false,
     this.labelWidth = 140,
   });
 
   @override
   Widget build(BuildContext context) {
+    final effectiveField = child ?? field ?? const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 8.0),
       child: Row(
@@ -178,7 +181,7 @@ class ErpLabelLeftField extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Expanded(child: field),
+          Expanded(child: effectiveField),
         ],
       ),
     );

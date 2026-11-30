@@ -109,7 +109,7 @@ class _PageSearchDialogState extends ConsumerState<PageSearchDialog> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         child: Container(
           width: 560,
-          constraints: const BoxInsets(maxHeight: 460),
+          constraints: const BoxConstraints(maxHeight: 460),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(8),

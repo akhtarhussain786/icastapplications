@@ -7,7 +7,7 @@ class MenuItemPermissions {
   final bool canExport;
   final bool canApprove;
 
-  MenuItemPermissions({
+  const MenuItemPermissions({
     this.canView = false,
     this.canAdd = false,
     this.canEdit = false,
@@ -54,13 +54,20 @@ class MenuItemModel {
     this.icon,
     this.route,
     required this.module,
-    this.sortOrder = 0,
+    int sortOrder = 0,
+    int? orderIndex,
     this.isMaster = false,
     this.masterKey,
     this.docType,
-    required this.permissions,
+    this.permissions = const MenuItemPermissions(
+      canView: true,
+      canAdd: true,
+      canEdit: true,
+      canDelete: true,
+      canPrint: true,
+    ),
     this.children = const [],
-  });
+  }) : sortOrder = orderIndex ?? sortOrder;
 
   factory MenuItemModel.fromJson(Map<String, dynamic> json) {
     return MenuItemModel(
